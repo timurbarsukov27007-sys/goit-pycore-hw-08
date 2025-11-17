@@ -90,10 +90,9 @@ class AddressBook:
             if name.lower() in key.lower():
                 result.append(record)
         return result
-    
+
     def list_all(self):
         return list(self.data.values())
-
 
 def main():
     book = load_data()
