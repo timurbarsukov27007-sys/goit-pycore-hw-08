@@ -90,6 +90,69 @@ class AddressBook:
             if name.lower() in key.lower():
                 result.append(record)
         return result
+    
+    def list_all(self):
+        return list(self.data.values())
 
 
-book = load_data()
+def main():
+    book = load_data()
+
+    while True:
+        command = input("\nEnter command (add, delete, edit, find, list, exit): ").strip().lower()
+
+        if command == "add":
+            name = input("Enter name: ")
+            phone = input("Enter phone (10 digits): ")
+            try:
+                record = Record(name)
+                record.add_phone(phone)
+                book.add_record(record)
+                print("Contact added")
+            except ValueError as e:
+                print(f"Error: {e}")
+
+        elif command == "delete":
+            name = input("Enter name to delete: ")
+            if book.delete(name):
+                print("Contact deleted.")
+            else:
+                print("Contact not found.")
+
+        elif command == "edit":
+            name = input("Enter name to edit: ")
+            if name in book.data:
+                old_phone = input("Enter old phone number: ")
+                new_phone = input("Enter new phone number: ")
+                if book.data[name].edit_phone(old_phone, new_phone):
+                    save_data(book)
+                    print("Phone updated.")
+                else:
+                    print("Old phone number not found.")
+            else:
+                print("Contact not found.")
+
+        elif command == "find":
+            name = input("Enter name to search: ")
+            results = book.find(name)
+            if results:
+                for r in results:
+                    print(r)
+            else:
+                print("No contacts found.")
+
+        elif command == "list":
+            for r in book.list_all():
+                print(r)
+
+        elif command == "exit":
+            save_data(book)
+            print("Bye")
+            break
+
+        else:
+            print("Unknown command.")
+
+
+if __name__ == "__main__":
+    main()
